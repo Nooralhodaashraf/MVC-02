@@ -5,7 +5,7 @@ using MVC_02.Repositories.Interfaces;
 
 namespace MVC_02.Repositories.Classes
 {
-    public class PlanRepository : IPlanRepository
+    public class PlanRepository : IPlanRepository 
     {
         private readonly GymDBContext _dbContext;
 
@@ -18,6 +18,11 @@ namespace MVC_02.Repositories.Classes
         {
             return await _dBContext.Plans.AsNoTracking().ToListAsync(ct);
 
+        }
+
+        public Task<Plan?> GetPlanById(int id, CancellationToken ct = default)
+        {
+            return await _dBContext.Plans.FindAsync();
         }
     }
 }
