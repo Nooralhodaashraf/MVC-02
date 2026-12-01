@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using MVC_02.Context;
+
 namespace MVC_02
 {
     public class Program
@@ -8,6 +12,11 @@ namespace MVC_02
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDBContext>(Options =>
+            {
+                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection");
+            });
 
             var app = builder.Build();
 
