@@ -16,13 +16,13 @@ namespace MVC_02.Repositories.Classes
         }
         public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
         {
-            return await _dBContext.Plans.AsNoTracking().ToListAsync(ct);
+            return await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
 
         }
 
-        public Task<Plan?> GetPlanById(int id, CancellationToken ct = default)
+        public async Task<Plan?> GetPlanById(int id, CancellationToken ct = default)
         {
-            return await _dBContext.Plans.FindAsync();
+            return await _dbContext.Plans.FindAsync([id],ct);
         }
     }
 }

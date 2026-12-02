@@ -16,10 +16,12 @@ namespace MVC_02
             builder.Services.AddControllersWithViews();
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-             
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+
+
             builder.Services.AddDbContext<GymDBContext>(Options =>
             {
-                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection");
+                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
 
             var app = builder.Build();

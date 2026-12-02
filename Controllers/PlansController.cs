@@ -8,23 +8,36 @@ namespace MVC_02.Controllers
 {
     public class PlansController : Controller
     {
-        private readonly IPlanRepository PlanRepo;
-        public PlansController(IPlanRepository planRepo)
-        {
-            this.PlanRepo = planRepo;
-        }
 
         public IPlanRepository PlanRepo { get; }
+        private readonly IMembershipRepository membershipRepo;
+
+
+        public PlansController(IPlanRepository planRepo , IMembershipRepository membershipRepo)
+        {
+            this.PlanRepo = planRepo;
+            this.membershipRepo = membershipRepo;
+        }
 
         public async Task<IActionResult> Index()
         {
-            var plans = await planRepo.GetAllAsync();
+            var plans = await PlanRepo.GetAllAsync();
             return View(plans);
         }
 
-        public async Task<IActionResult> Edit()
+        public async Task<IActionResult> Edit(int id, CancellationToken ct)
         {
-
+            var plan = await PlanRepo.GetPlanById(id, ct);
+            if(plan is null || !plan.IsActive)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+              var HasMemberships = await membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate >DateTime.Now);
+            if (!HasMemberships)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            return View(plan);
         }
 
     }
