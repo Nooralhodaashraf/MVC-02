@@ -14,9 +14,9 @@ namespace MVC_02.Repositories.Classes
         {
             _dBContext = dBContext;
         }
-        public Task<bool> AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct = default)
+        public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct = default)
         {
-            return _dBContext.Memberships.AnyAsync(expression, ct);
+            return await _dBContext.Memberships.AnyAsync(expression, ct);
         }
     }
 }

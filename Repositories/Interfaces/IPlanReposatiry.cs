@@ -7,5 +7,7 @@ namespace MVC_02.Repositories.Interfaces
         Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default);
         Task<Plan?> GetPlanById(int id, CancellationToken ct = default);
 
+        Task<int> UpdateAsync(CancellationToken ct = default);
+
     }
 }

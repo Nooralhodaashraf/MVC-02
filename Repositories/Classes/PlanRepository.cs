@@ -20,9 +20,24 @@ namespace MVC_02.Repositories.Classes
 
         }
 
-        public async Task<Plan> GetPlanById(int id, CancellationToken ct = default)
+        public async Task<Plan?> GetPlanById(int id, CancellationToken ct = default)
         {
             return await _dbContext.Plans.FindAsync([id],ct);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+
+
         }
     }
 }
