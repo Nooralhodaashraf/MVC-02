@@ -3,6 +3,8 @@ using Microsoft.Extensions.Options;
 using MVC_02.Context;
 using MVC_02.Repositories.Classes;
 using MVC_02.Repositories.Interfaces;
+using MVC_02.Service.Classes;
+using MVC_02.Service.Interfaces;
 
 namespace MVC_02
 {
@@ -17,6 +19,7 @@ namespace MVC_02
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
 
             builder.Services.AddDbContext<GymDBContext>(Options =>

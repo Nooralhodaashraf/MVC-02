@@ -2,7 +2,9 @@
 
 @model EditPlanViewModel
 
-
+@{
+    ViewData["Title"] = "Edit plan";
+}
 
 
 <div class="page-head">
@@ -50,3 +52,7 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

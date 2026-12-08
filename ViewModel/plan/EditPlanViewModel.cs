@@ -9,7 +9,7 @@ namespace MVC_02.ViewModel.plan
         public string Description { get; set; }
         [Display(Name ="Price(EPG)")]
         public decimal Price { get; set; }
-        [Range (1,365)]
+        [Range (1,365 , ErrorMessage ="Range Must be between 1 and 365")]
         public int DurationDays { get; set; }
     }
 }
