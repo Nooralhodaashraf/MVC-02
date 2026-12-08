@@ -1,0 +1,31 @@
+﻿using MVC_02.Repositories.Interfaces;
+using MVC_02.Service.Interfaces;
+using MVC_02.ViewModel.Member;
+
+namespace MVC_02.Service.Classes
+{
+    public class MemberService : IMemberService
+    {
+        private readonly IMemberRepository memberRepo;
+
+        public MemberService( IMemberRepository memberRepo)
+        {
+            this.memberRepo = memberRepo;
+        }
+        public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
+        {
+
+            var members = await memberRepo.GetAllAsync(ct);
+            var memberVM = members.Select(M => new MemberViewModel()
+            {
+                id = M.Id,
+                Email = M.Email,
+                Gender = M.Gender.ToString(),
+                Nmae = M.Name,
+                phone = M.Phone
+
+            });
+            return memberVM;
+        }
+    }
+}
