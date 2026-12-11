@@ -24,7 +24,7 @@ namespace MVC_02.Controllers
 
         public async Task<IActionResult> Details(int id, CancellationToken ct)
         {
-            var result = await  memberService.GetMemberDetailsAsync(id,ct)
+            var result = await memberService.GetMemberDetailsAsync(id, ct);
                 if(result is null)
             {
                 TempData["ErrorMsg"] = "Member Not Found";

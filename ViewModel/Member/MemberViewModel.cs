@@ -3,7 +3,7 @@
     public class MemberViewModel
     {
         public int id { get; set; }
-        public string  Nmae { get; set; }
+        public string  Name { get; set; }
         public string Email { get; set; }
         public string phone { get; set; }
         public string Gender { get; set; }

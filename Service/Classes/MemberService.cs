@@ -1,4 +1,5 @@
-﻿using MVC_02.Repositories.Interfaces;
+﻿using AutoMapper;
+using MVC_02.Repositories.Interfaces;
 using MVC_02.Service.Interfaces;
 using MVC_02.ViewModel.Member;
 
@@ -7,24 +8,28 @@ namespace MVC_02.Service.Classes
     public class MemberService : IMemberService
     {
         private readonly IMemberRepository memberRepo;
+        private readonly IMapper mapper;
 
-        public MemberService( IMemberRepository memberRepo)
+        public MemberService( IMemberRepository memberRepo, IMapper mapper)
         {
             this.memberRepo = memberRepo;
+            this.mapper = mapper;
         }
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
         {
 
             var members = await memberRepo.GetAllAsync(ct);
-            var memberVM = members.Select(M => new MemberViewModel()
-            {
-                id = M.Id,
-                Email = M.Email,
-                Gender = M.Gender.ToString(),
-                Nmae = M.Name,
-                phone = M.Phone
+            //var memberVM = members.Select(M => new MemberViewModel()
+            //{
+            //    id = M.Id,
+            //    Email = M.Email,
+            //    Gender = M.Gender.ToString(),
+            //    Nmae = M.Name,
+            //    phone = M.Phone
 
-            });
+            //});
+
+            var memberVM = mapper.Map<IEnumerable<MemberViewModel>>(members);
             return memberVM;
         }
 
@@ -34,15 +39,15 @@ namespace MVC_02.Service.Classes
             if (member is null) return null;
             var memberVM = new MemberDetailsViewModel()
             {
-                id = memberVM.Id,
-                Nmae = memberVM.Name,
-                phone =memberVM.Phone,
-                Email = memberVM.Email,
-                Gender = memberVM.Gender.ToString(),
-                DateOfBirth = memberVM.DateOfBirth.ToString(),
-                Address =$"{memberVM.Address.BuildingNumber}-{memberVM.Address.City}-{memberVM.Address.Country}",
+                id = member.Id,
+                Nmae = member.Name,
+                phone = member.Phone,
+                Email = member.Email,
+                Gender = member.Gender.ToString(),
+                DateOfBirth = member.DateOfBirth.ToString(),
+                Address = $"{member.Address.BuildingNumber}-{member.Address.City}-{member.Address.Country}",
 
-            }
+            };
             return memberVM;
         }
         

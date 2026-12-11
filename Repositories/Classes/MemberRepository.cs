@@ -22,7 +22,7 @@ namespace MVC_02.Repositories.Classes
         public async Task<Member?> GetByIdAsync(int id, CancellationToken ct = default)
         {
 
-            return await dBContext.Members.FindAsync(id,ct )
+            return await dBContext.Members.FindAsync(id, ct);
         }
     }
 }
