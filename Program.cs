@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MVC_02.Context;
+using MVC_02.Profiles;
 using MVC_02.Repositories.Classes;
 using MVC_02.Repositories.Interfaces;
 using MVC_02.Service.Classes;
@@ -22,7 +23,10 @@ namespace MVC_02
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
-
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile(new MappingProfile());
+            });
 
             builder.Services.AddDbContext<GymDBContext>(Options =>
             {

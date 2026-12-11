@@ -40,7 +40,7 @@ namespace MVC_02.Service.Classes
             var memberVM = new MemberDetailsViewModel()
             {
                 id = member.Id,
-                Nmae = member.Name,
+                Name = member.Name,
                 phone = member.Phone,
                 Email = member.Email,
                 Gender = member.Gender.ToString(),
