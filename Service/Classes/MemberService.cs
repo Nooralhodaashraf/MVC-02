@@ -27,5 +27,24 @@ namespace MVC_02.Service.Classes
             });
             return memberVM;
         }
+
+        public async Task<MemberDetailsViewModel> GetMemberDetailsAsync(int id, CancellationToken ct)
+        {
+            var member = await memberRepo.GetByIdAsync(id, ct);
+            if (member is null) return null;
+            var memberVM = new MemberDetailsViewModel()
+            {
+                id = memberVM.Id,
+                Nmae = memberVM.Name,
+                phone =memberVM.Phone,
+                Email = memberVM.Email,
+                Gender = memberVM.Gender.ToString(),
+                DateOfBirth = memberVM.DateOfBirth.ToString(),
+                Address =$"{memberVM.Address.BuildingNumber}-{memberVM.Address.City}-{memberVM.Address.Country}",
+
+            }
+            return memberVM;
+        }
+        
     }
 }

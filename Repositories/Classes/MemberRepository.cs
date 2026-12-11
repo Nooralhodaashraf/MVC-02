@@ -13,9 +13,16 @@ namespace MVC_02.Repositories.Classes
         {
             this.dBContext = dBContext;
         }
+
+
         async Task<IEnumerable<Member>> IMemberRepository.GetAllAsync(CancellationToken ct)
         {
             return await dBContext.Members.AsNoTracking().ToListAsync(ct);
+        }
+        public async Task<Member?> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+
+            return await dBContext.Members.FindAsync(id,ct )
         }
     }
 }
