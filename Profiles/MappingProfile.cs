@@ -10,6 +10,7 @@ namespace MVC_02.Profiles
         public MappingProfile()
         {
             MemberMapping();
+            TrainerMapping();
         }
 
         private void MemberMapping()
@@ -35,9 +36,7 @@ namespace MVC_02.Profiles
                     D.Address.Country = S.Street;
                     D.UpdatedAt = DateTime.Now;
                 });
-
         }
-
         private void TrainerMapping()
         {
             CreateMap<Trainer, TrainerViewModel>()
@@ -48,6 +47,9 @@ namespace MVC_02.Profiles
                 City = S.City,
                 Country = S.Street
             }));
+            CreateMap<Trainer , TrainerDetailsViewModel>();
+            CreateMap<TrainerDetailsViewModel, Trainer >();
+            CreateMap<Trainer , CreateTrainerViewModel>();
             CreateMap<Trainer, UpdateTrainerViewModel>()
                 .ForMember(D => D.BuildingNumber, Opt => Opt.MapFrom(S => S.Address.BuildingNumber))
                 .ForMember(D => D.City, Opt => Opt.MapFrom(S => S.Address.City))
