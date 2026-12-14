@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MVC_02.Context;
+using MVC_02.DataSeeding;
 using MVC_02.Profiles;
 using MVC_02.Repositories.Classes;
 using MVC_02.Repositories.Interfaces;
@@ -11,7 +12,7 @@ namespace MVC_02
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,9 @@ namespace MVC_02
             });
 
             var app = builder.Build();
+
+            await app.MigrateAndSeed();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
