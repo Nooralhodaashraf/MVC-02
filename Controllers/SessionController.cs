@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MVC_02.Entites;
+using MVC_02.Service.Classes;
 using MVC_02.Service.Interfaces;
 using MVC_02.ViewModel.Sessions;
 
@@ -10,11 +12,13 @@ namespace MVC_02.Controllers
     {
         private readonly ISessionService sessionsService;
         private readonly IMapper mapper;
+        private readonly ITrainerService trainerService;
 
-        public SessionController(ISessionService sessionsService,IMapper mapper)
+        public SessionController(ISessionService sessionsService,IMapper mapper ,ITrainerService trainerService)
         {
             this.sessionsService = sessionsService;
             this.mapper = mapper;
+            this.trainerService = trainerService;
         }
 
 
@@ -22,8 +26,9 @@ namespace MVC_02.Controllers
         public async Task<IActionResult> Index(CancellationToken ct = default)
         { 
           var sessions= await sessionsService.GetAllAsync(ct);
+            var sessionsVM = mapper.Map<IEnumerable<SessionViewModel>>(sessions);
 
-            return View(sessions);
+            return View(sessionsVM);
         }
 
 
@@ -31,16 +36,31 @@ namespace MVC_02.Controllers
         {
 
             if (!ModelState.IsValid)
+            {
+                await LoadTrainers();
                 return View(model);
+            }
             var session = mapper.Map<Session>(model);
+
             var result = await sessionsService.AddAsync(session, ct);
             if (result==0)
             {
-                ModelState.AddModelError(string.Empty, "Failed to create session");
+                
+               ModelState.AddModelError(string.Empty, "Failed to create session");
+                await LoadTrainers();
+
                 return View(model);
             }
             TempData["SuccessMsg"] = "Session Created Successfully";
             return RedirectToAction(nameof(Index));
+        }
+
+
+        private async Task LoadTrainers()
+        {
+            var trainers = await trainerService.GetAllTrainerAsync();
+
+            ViewBag.Trainers = new SelectList(trainers, "Id", "Name");
         }
 
 

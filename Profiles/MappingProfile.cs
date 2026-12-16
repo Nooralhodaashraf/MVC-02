@@ -73,14 +73,40 @@ namespace MVC_02.Profiles
         }
 
 
+    
+    
         private void SessionMapping()
         {
-            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap<Session, SessionViewModel>().ForMember(D => D.Description,
+        Opt => Opt.MapFrom(S => S.Descreption))
+    .ForMember(D => D.StartDate,
+        Opt => Opt.MapFrom(S => S.StartDate.ToDateTime(TimeOnly.MinValue)))
+    .ForMember(D => D.EndDate,
+        Opt => Opt.MapFrom(S => S.EndDate.ToDateTime(TimeOnly.MinValue)))
+    .ForMember(D => D.TrainerName,
+        Opt => Opt.MapFrom(S => S.Trainer.Name)); ;
+
+            CreateMap<CreateSessionViewModel, Session>()
+                .ForMember(D => D.Descreption,
+                    Opt => Opt.MapFrom(S => S.Description))
+                .ForMember(D => D.StartDate,
+                    Opt => Opt.MapFrom(S => DateOnly.FromDateTime(S.StartDate)))
+                .ForMember(D => D.EndDate,
+                    Opt => Opt.MapFrom(S => DateOnly.FromDateTime(S.EndDate)));
+
+            CreateMap<Session, UpdateSessionViewModel>()
+                .ForMember(D => D.StartDate,
+                    Opt => Opt.MapFrom(S => S.StartDate.ToDateTime(TimeOnly.MinValue)))
+                .ForMember(D => D.EndDate,
+                    Opt => Opt.MapFrom(S => S.EndDate.ToDateTime(TimeOnly.MinValue)));
+
             CreateMap<UpdateSessionViewModel, Session>()
-                .ForMember(D => D.TrainerId, opt => opt.MapFrom(S => S.TrainerId))
-                .ForMember(D => D.Descreption, opt => opt.MapFrom(S => S.Description))
-                .ForMember(D => D.StartDate, opt => opt.MapFrom(S => S.StartDate))
-                .ForMember(D => D.EndDate, opt => opt.MapFrom(S => S.EndDate))
+                .ForMember(D => D.TrainerId, Opt => Opt.MapFrom(S => S.TrainerId))
+                .ForMember(D => D.Descreption, Opt => Opt.MapFrom(S => S.Description))
+                .ForMember(D => D.StartDate,
+                    Opt => Opt.MapFrom(S => DateOnly.FromDateTime(S.StartDate)))
+                .ForMember(D => D.EndDate,
+                    Opt => Opt.MapFrom(S => DateOnly.FromDateTime(S.EndDate)))
                 .AfterMap((S, D) =>
                 {
                     D.UpdatedAt = DateTime.Now;
