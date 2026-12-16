@@ -8,11 +8,11 @@ namespace MVC_02.Service.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository memberRepo;
+        private readonly IGenaricRepository<Member> memberRepo;
         private readonly IMapper mapper;
-        private readonly IMembershipRepository membershipRepository;
+        private readonly IGenaricRepository<Membership> membershipRepository;
 
-        public MemberService( IMemberRepository memberRepo, IMapper mapper,IMembershipRepository membershipRepository)
+        public MemberService( IGenaricRepository<Member> memberRepo, IMapper mapper,IGenaricRepository<Membership> membershipRepository)
         {
             this.memberRepo = memberRepo;
             this.mapper = mapper;
@@ -57,11 +57,11 @@ namespace MVC_02.Service.Classes
         }
         public async Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
         {
-            if (await memberRepo.CheckPhoneEmailAsync(M => M.Phone == createMember.Phone)) 
+            if (await memberRepo.AnyAsync(M => M.Phone == createMember.Phone)) 
                 return false;
 
 
-            if (await memberRepo.CheckPhoneEmailAsync(M => M.Email == createMember.Email)) 
+            if (await memberRepo.AnyAsync(M => M.Email == createMember.Email)) 
             return false;
 
            var member= mapper.Map<Member>(createMember);
@@ -86,8 +86,8 @@ namespace MVC_02.Service.Classes
         {
             var member = await memberRepo.GetFirstOrDefault(M => M.Id == id, ct);
             if (member is null) return false;
-            if (await memberRepo.CheckPhoneEmailAsync(M => M.Email == updateMember.Email && M.Id != id)) return false;
-            if (await memberRepo.CheckPhoneEmailAsync(M => M.Phone == updateMember.Phone && M.Id != id)) return false;
+            if (await memberRepo.AnyAsync(M => M.Email == updateMember.Email && M.Id != id)) return false;
+            if (await memberRepo.AnyAsync(M => M.Phone == updateMember.Phone && M.Id != id)) return false;
             mapper.Map(updateMember, member);
             return await memberRepo.UpdateAsync(ct) > 0;
         }

@@ -2,6 +2,8 @@
 using MVC_02.Entites;
 using MVC_02.ViewModel.Trainer;
 using MVC_02.ViewModel.Member;
+using System.Drawing.Text;
+using MVC_02.ViewModel.Sessions;
 
 namespace MVC_02.Profiles
 {
@@ -11,6 +13,7 @@ namespace MVC_02.Profiles
         {
             MemberMapping();
             TrainerMapping();
+            SessionMapping();
         }
 
         private void MemberMapping()
@@ -61,6 +64,25 @@ namespace MVC_02.Profiles
                     D.Address.BuildingNumber = S.BuildingNumber;
                     D.Address.City = S.City;
                     D.Address.Country = S.Street;
+                    D.UpdatedAt = DateTime.Now;
+                });
+
+
+
+            
+        }
+
+
+        private void SessionMapping()
+        {
+            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap<UpdateSessionViewModel, Session>()
+                .ForMember(D => D.TrainerId, opt => opt.MapFrom(S => S.TrainerId))
+                .ForMember(D => D.Descreption, opt => opt.MapFrom(S => S.Description))
+                .ForMember(D => D.StartDate, opt => opt.MapFrom(S => S.StartDate))
+                .ForMember(D => D.EndDate, opt => opt.MapFrom(S => S.EndDate))
+                .AfterMap((S, D) =>
+                {
                     D.UpdatedAt = DateTime.Now;
                 });
         }

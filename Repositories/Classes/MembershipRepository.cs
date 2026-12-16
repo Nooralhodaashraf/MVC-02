@@ -6,17 +6,14 @@ using System.Linq.Expressions;
 
 namespace MVC_02.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository
+    public class MembershipRepository : GenaricRepository<Membership>, IMembershipRepository
     {
         private readonly GymDBContext _dBContext;
 
-        public MembershipRepository(GymDBContext dBContext)
+        public MembershipRepository(GymDBContext dBContext):base(dBContext)
         {
             _dBContext = dBContext;
         }
-        public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct = default)
-        {
-            return await _dBContext.Memberships.AnyAsync(expression, ct);
-        }
+       
     }
 }

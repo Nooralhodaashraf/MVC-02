@@ -15,13 +15,7 @@ namespace MVC_02.DataSeeding
                 try
                 {
                     var plans = LoadDataFromJsonFile<Plan>("Plans.json", SeedPath);
-                    var trainers = LoadDataFromJsonFile<Trainer>("Trainers.json", SeedPath);
-                    var members = LoadDataFromJsonFile<Member>("Members.json", SeedPath);
-                    var memberships = LoadDataFromJsonFile<Membership>("Memberships.json", SeedPath);
                     dBContext.Plans.AddRange(plans);
-                    dBContext.Trainers.AddRange(trainers);
-                    dBContext.Members.AddRange(members);
-                    dBContext.Memberships.AddRange(memberships);
                     await dBContext.SaveChangesAsync(ct);
 
 
