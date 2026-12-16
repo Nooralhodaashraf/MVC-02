@@ -16,13 +16,11 @@ namespace MVC_02.Service.Classes
         private readonly IGenaricRepository<Session> SessionsRepo;
         
         private readonly IMapper mapper;
-        private readonly Repositories.Classes.GenaricRepository<Session> genaricRepo;
 
-        public SessionsService(IGenaricRepository<Session> SessionsRepo, IMapper mapper, GenaricRepository<Session> genaricRepo)
+        public SessionsService(IGenaricRepository<Session> SessionsRepo, IMapper mapper)
         {
             this.SessionsRepo = SessionsRepo;
             this.mapper = mapper;
-            this.genaricRepo = genaricRepo;
         }
 
         public async Task<bool> AddAsync(Session entity, CancellationToken ct = default)
@@ -70,7 +68,7 @@ namespace MVC_02.Service.Classes
 
         public async Task<int> UpdateAsync(CancellationToken ct = default)
         {
-            return await genaricRepo.UpdateAsync(ct) ;
+            return await SessionsRepo.UpdateAsync(ct) ;
         }
 
         async Task<int> IGenaricRepository<Session>.AddAsync(Session entity, CancellationToken ct)

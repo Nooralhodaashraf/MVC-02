@@ -1,19 +1,17 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using MVC_02.Entites;
-using MVC_02.Service.Classes;
 using MVC_02.Service.Interfaces;
 using MVC_02.ViewModel.Sessions;
-using MVC_02.ViewModel.Trainer;
 
 namespace MVC_02.Controllers
 {
     public class SessionController : Controller
     {
-        private readonly SessionsService sessionsService;
+        private readonly ISessionService sessionsService;
         private readonly IMapper mapper;
 
-        public SessionController(SessionsService sessionsService,IMapper mapper)
+        public SessionController(ISessionService sessionsService,IMapper mapper)
         {
             this.sessionsService = sessionsService;
             this.mapper = mapper;
@@ -36,7 +34,7 @@ namespace MVC_02.Controllers
                 return View(model);
             var session = mapper.Map<Session>(model);
             var result = await sessionsService.AddAsync(session, ct);
-            if (!result)
+            if (result==0)
             {
                 ModelState.AddModelError(string.Empty, "Failed to create session");
                 return View(model);
