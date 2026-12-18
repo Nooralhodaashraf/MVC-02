@@ -92,7 +92,7 @@ namespace MVC_02.Service.Classes
 
         async Task<IEnumerable<PlanViewModel>> IPlanService.GetAllPlansAsync(CancellationToken ct)
         {
-            var plans = await planRepo.GetAllAsync();
+            var plans = await planRepo.GetAllAsync(null);
             var planVM = plans.Select(p => new PlanViewModel()
             {
 

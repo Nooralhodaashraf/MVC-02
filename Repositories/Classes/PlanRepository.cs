@@ -2,6 +2,7 @@
 using MVC_02.Context;
 using MVC_02.Entites;
 using MVC_02.Repositories.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC_02.Repositories.Classes
 {
@@ -14,9 +15,11 @@ namespace MVC_02.Repositories.Classes
             _dbContext = dBContext;
 
         }
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan,bool>>? exp  ,CancellationToken ct = default)
         {
-            return await _dbContext.Plans.AsNoTracking().ToListAsync(ct);
+            return exp is null?
+                   await _dbContext.Plans.AsNoTracking().ToListAsync(ct)
+                   : await _dbContext.Plans.AsNoTracking().Where(exp).ToListAsync(ct);
 
         }
 

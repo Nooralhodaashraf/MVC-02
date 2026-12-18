@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
+using MVC_02.ViewModel.Memberships;
 using MVC_02.Entites;
-using MVC_02.ViewModel.Trainer;
 using MVC_02.ViewModel.Member;
-using System.Drawing.Text;
 using MVC_02.ViewModel.Sessions;
+using MVC_02.ViewModel.Trainer;
+using System.Drawing.Text;
 
 namespace MVC_02.Profiles
 {
@@ -14,6 +15,7 @@ namespace MVC_02.Profiles
             MemberMapping();
             TrainerMapping();
             SessionMapping();
+            MemershipMapping();
         }
 
         private void MemberMapping()
@@ -111,6 +113,21 @@ namespace MVC_02.Profiles
                 {
                     D.UpdatedAt = DateTime.Now;
                 });
+        }
+
+
+
+        private void MemershipMapping()
+        {
+            CreateMap<Membership, MembershipViewModel>()
+                .ForMember(D => D.MemberName, opt => opt.MapFrom(S => S.Member.Name))
+                .ForMember(D => D.PlanName, opt => opt.MapFrom(S => S.Plan.Name));
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
+
+
+            ;
         }
     }
 }
