@@ -72,5 +72,20 @@ namespace MVC_02.Service.Classes
 
 
         }
+
+        public async Task<bool> CancelMembershipAsync(int MembershipId, CancellationToken ct = default)
+        {
+var membership = await membershipRepo.GetFirstOrDefault(M=>M.Id == MembershipId && M.EndDate > DateTime.Now, ct);
+            if (membership is null) return false;
+            if(membership.StartDate > DateTime.Now) { 
+                return await membershipRepo.DeleteAsync(membership, ct) > 0;
+            }
+            else
+            {
+                membership.EndDate = DateTime.Now;
+                membership.UpdatedAt = DateTime.Now;
+                return await membershipRepo.UpdateAsync( ct) > 0;
+            }
+        }
     }
 }

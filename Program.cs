@@ -27,6 +27,7 @@ namespace MVC_02
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ISessionService, SessionsService>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped(typeof(IGenaricRepository<>), typeof(GenaricRepository<>));
 

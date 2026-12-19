@@ -11,12 +11,17 @@ namespace MVC_02.Service.Classes
         private readonly IGenaricRepository<Member> memberRepo;
         private readonly IMapper mapper;
         private readonly IGenaricRepository<Membership> membershipRepository;
+        private readonly IAttachmentService attachmentService;
 
-        public MemberService( IGenaricRepository<Member> memberRepo, IMapper mapper,IGenaricRepository<Membership> membershipRepository)
+        public MemberService( IGenaricRepository<Member> memberRepo, 
+            IMapper mapper,
+            IGenaricRepository<Membership> membershipRepository,
+            IAttachmentService attachmentService)
         {
             this.memberRepo = memberRepo;
             this.mapper = mapper;
             this.membershipRepository = membershipRepository;
+            this.attachmentService = attachmentService;
         }
 
 
@@ -24,15 +29,7 @@ namespace MVC_02.Service.Classes
         {
 
             var members = await memberRepo.GetAllAsync(ct);
-            //var memberVM = members.Select(M => new MemberViewModel()
-            //{
-            //    id = M.Id,
-            //    Email = M.Email,
-            //    Gender = M.Gender.ToString(),
-            //    Nmae = M.Name,
-            //    phone = M.Phone
-
-            //});
+        
 
             var memberVM = mapper.Map<IEnumerable<MemberViewModel>>(members);
             return memberVM;
@@ -64,12 +61,22 @@ namespace MVC_02.Service.Classes
             if (await memberRepo.AnyAsync(M => M.Email == createMember.Email)) 
             return false;
 
-           var member= mapper.Map<Member>(createMember);
+
+
+            //upload photo
+            using var stream = createMember.PhotoFile.OpenReadStream();
+            var photo = await attachmentService.UploadAsync(stream, createMember.PhotoFile.FileName, "Members");
+            
+            var member= mapper.Map<Member>(createMember);
+            member.photo = photo;
             var result = await memberRepo.AddAsync(member, ct) > 0;
 
+            if(result == false)
+            {
+                attachmentService.Delete(member.photo, "MembersPhoto");
+            }
 
-
-            return true;
+            return result;
         }
 
         public async Task<UpdateMemberViewModel> GetMemberToUpdateAsync(int id, CancellationToken ct = default)
@@ -100,7 +107,14 @@ namespace MVC_02.Service.Classes
             var flag = await membershipRepository.AnyAsync(M=>M.MemberId==id&& M.EndDate > DateTime.Now, ct);
             if(flag) return false;
 
-            return await memberRepo.DeleteAsync(member, ct) > 0;
+
+            var result = await memberRepo.DeleteAsync(member, ct) > 0;
+            if(result&&member.photo is not null)
+            {
+                attachmentService.Delete(member.photo, "MembersPhoto");
+            }
+
+            return result;
         }
     }
 }

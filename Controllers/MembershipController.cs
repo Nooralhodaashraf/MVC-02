@@ -50,6 +50,26 @@ namespace MVC_02.Controllers
                     ModelState.AddModelError("", "Failed to create membership.");
             }
             return View(createMemberShipViewModel);
+
+
+
+        }
+
+
+
+        public async Task<IActionResult> Cancel(int id , CancellationToken ct=default)
+        {
+            var result = await membershipService.CancelMembershipAsync(id, ct);
+            if(result)
+            {
+                TempData["SuccessMessage"] = "Membership canceled successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to cancel membership.";
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
     }

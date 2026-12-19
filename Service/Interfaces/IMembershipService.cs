@@ -9,5 +9,7 @@ namespace MVC_02.Service.Interfaces
         Task<IEnumerable<PlanSelectListViewModel>> GetPlanForDropDownAsync(CancellationToken ct = default);
         Task<IEnumerable<MemberSelectListViewModel>> GetMemberForDropDownAsync(CancellationToken ct = default);
         Task<bool> CreateMembershipAsync( CreateMemberShipViewModel createMemberShipViewModel  ,CancellationToken ct = default);
+
+        Task<bool> CancelMembershipAsync(int MembershipId, CancellationToken ct = default);
     }
 }
