@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 
 namespace MVC_02.Service.Classes
 {
-    public class SessionsService : ISessionService
+    public class SessionsService : IGenaricRepository<Session>
     {
 
         private readonly IGenaricRepository<Session> SessionsRepo;
@@ -35,6 +35,11 @@ namespace MVC_02.Service.Classes
             return result;
 
 
+        }
+
+        public Task<int> CountAsync(Expression<Func<Session, bool>> exp, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
         }
 
         public async Task<int> DeleteAsync(Session member, CancellationToken ct = default)

@@ -70,5 +70,24 @@ namespace MVC_02.Service.Classes
 
 
         }
+
+        public (Stream stream, string contentType)? GetFile(string fileName, string FolderName)
+        {
+            if (string.IsNullOrEmpty(fileName) || string.IsNullOrEmpty(FolderName)) return null;
+            var fullPath = Path.Combine(GetFolderPath(FolderName), Path.GetFileName(fileName));
+            if (!File.Exists(fullPath)) return null;
+            var contentType = Path.GetExtension(fullPath).ToLowerInvariant() switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                _ => "application/octet"
+            };
+            var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read);
+            return (stream, contentType);
+
+
+
+
+        }
     }
 }

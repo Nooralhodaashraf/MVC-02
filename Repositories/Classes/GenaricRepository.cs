@@ -2,6 +2,7 @@
 using MVC_02.Context;
 using MVC_02.Entites;
 using MVC_02.Repositories.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC_02.Repositories.Classes
 {
@@ -27,6 +28,7 @@ namespace MVC_02.Repositories.Classes
 
             return await dBContext.Set<TEntity>().AnyAsync(exp, ct);
         }
+
 
         public async Task<int> DeleteAsync(TEntity member, CancellationToken ct = default)
         {
@@ -69,6 +71,11 @@ namespace MVC_02.Repositories.Classes
                 return 0;
 
             }
+        }
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? exp, CancellationToken ct = default)
+        {
+            return exp is null ? await dBContext.Set<TEntity>().CountAsync(ct) : await dBContext.Set<TEntity>().CountAsync(exp, ct);
+
         }
 
 

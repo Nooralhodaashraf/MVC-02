@@ -8,10 +8,13 @@ namespace MVC_02.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberService memberService;
+        private readonly IAttachmentService attachmentService;
 
-        public MemberController(IMemberService memberService)
+        public MemberController(IMemberService memberService,
+                               IAttachmentService attachmentService )
         {
             this.memberService = memberService;
+            this.attachmentService = attachmentService;
         }
         public async Task<IActionResult> Index
             (CancellationToken ct)
@@ -20,8 +23,6 @@ namespace MVC_02.Controllers
             var result = await memberService.GetAllMemberAsync(ct);
             return View(result);
         }
-
-
 
         public async Task<IActionResult> Details(int id, CancellationToken ct)
         {
@@ -108,5 +109,24 @@ namespace MVC_02.Controllers
                 TempData["ErrorMsg"] = "Failed to delete member";
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetMemberPhoto(int id, CancellationToken ct = default)
+        {
+            var photoPath = await memberService.GetMemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photoPath))
+            {
+                return NotFound();
+            }
+            var fileBytes = attachmentService.GetFile(photoPath, "MembersPhoto");
+            if (fileBytes is null)
+            {
+                return NotFound();
+            }
+            return File(fileBytes.Value.stream, "image/jpeg");
+        }
+
+
+
     }
 }

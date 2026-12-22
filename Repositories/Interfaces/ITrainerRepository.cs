@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 
 namespace MVC_02.Repositories.Interfaces
 {
-    public interface ITrainerRepository
+    public interface ITrainerRepository : IGenaricRepository<Trainer>
     {
         Task<IEnumerable<Trainer>> GetAllAsync(CancellationToken ct = default);
 

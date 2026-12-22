@@ -8,12 +8,12 @@ namespace MVC_02.Service.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IGenaricRepository<Member> memberRepo;
+        private readonly IMemberRepository memberRepo;
         private readonly IMapper mapper;
         private readonly IGenaricRepository<Membership> membershipRepository;
         private readonly IAttachmentService attachmentService;
 
-        public MemberService( IGenaricRepository<Member> memberRepo, 
+        public MemberService(IMemberRepository memberRepo, 
             IMapper mapper,
             IGenaricRepository<Membership> membershipRepository,
             IAttachmentService attachmentService)
@@ -115,6 +115,14 @@ namespace MVC_02.Service.Classes
             }
 
             return result;
+        }
+
+        public async Task<string?> GetMemberPhotoAsync(int id, CancellationToken ct = default)
+        {
+
+            return await memberRepo.GetMemberPhoto(id, ct);
+
+
         }
     }
 }

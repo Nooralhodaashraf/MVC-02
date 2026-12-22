@@ -6,7 +6,7 @@ using System.Linq.Expressions;
 
 namespace MVC_02.Repositories.Classes
 {
-    public class TrainerRepository : ITrainerRepository
+    public class TrainerRepository :IGenaricRepository<Trainer>
     {
 
         private readonly GymDBContext dBContext;
